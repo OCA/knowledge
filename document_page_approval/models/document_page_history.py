@@ -2,8 +2,8 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 
-from odoo import fields, models
-from odoo.exceptions import UserError
+from odoo import api, fields, models
+from odoo.exceptions import UserError, ValidationError
 
 
 class DocumentPageHistory(models.Model):
@@ -38,6 +38,11 @@ class DocumentPageHistory(models.Model):
     am_i_approver = fields.Boolean(related="page_id.am_i_approver", related_sudo=False)
 
     page_url = fields.Text(compute="_compute_page_url", string="URL")
+
+    @api.depends("state", "page_id.name")
+    def _compute_display_name(self):
+        for record in self:
+            record.display_name = f"[{record.state}] {record.page_id.name}"
 
     def action_draft(self):
         """Set a change request as draft"""
@@ -92,7 +97,11 @@ class DocumentPageHistory(models.Model):
         """Set a change request as approved."""
         for rec in self:
             if rec.state not in ["draft", "to approve"]:
-                self.env._("Can't approve page in '%(state)s' state.", state=rec.state)
+                raise ValidationError(
+                    self.env._(
+                        "Can't approve page in '%(state)s' state.", state=rec.state
+                    )
+                )
             if not rec.am_i_approver:
                 groups_str = ", ".join(
                     g.display_name for g in rec.page_id.approver_group_ids
@@ -160,7 +169,7 @@ class DocumentPageHistory(models.Model):
             base_url = (
                 self.env["ir.config_parameter"]
                 .sudo()
-                .get_param("web.base.url", default="http://localhost:8069")
+                .get_str("web.base.url", default="http://localhost:8069")
             )
 
             page.page_url = (
