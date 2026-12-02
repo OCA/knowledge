@@ -9,8 +9,8 @@ msgstr ""
 "Project-Id-Version: knowledge (9.0)\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2015-12-09 18:03+0000\n"
-"PO-Revision-Date: 2015-12-09 18:04+0000\n"
-"Last-Translator: OCA Transbot <transbot@odoo-community.org>\n"
+"PO-Revision-Date: 2026-12-02 11:46+0000\n"
+"Last-Translator: Yazid Bustomi <bustomi024@gmail.com>\n"
 "Language-Team: Indonesian (http://www.transifex.com/oca/OCA-knowledge-9-0/"
 "language/id/)\n"
 "Language: id\n"
@@ -18,23 +18,23 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: document_knowledge
 #: model:ir.model,name:document_knowledge.model_ir_attachment
 msgid "Attachment"
-msgstr ""
+msgstr "lampiran"
 
 #. module: document_knowledge
 #: model:ir.model.fields,field_description:document_knowledge.field_res_config_settings__group_ir_attachment_user
 #: model:res.groups,name:document_knowledge.group_ir_attachment_user
 msgid "Central access to Documents"
-msgstr ""
+msgstr "Akses terpusat ke dokumen"
 
 #. module: document_knowledge
 #: model:ir.model,name:document_knowledge.model_res_config_settings
-#, fuzzy
 msgid "Config Settings"
-msgstr "Konfigurasi"
+msgstr "Pengaturan Konfigurasi"
 
 #. module: document_knowledge
 #: model:ir.ui.menu,name:document_knowledge.menu_document_configuration
@@ -44,7 +44,7 @@ msgstr "Konfigurasi"
 #. module: document_knowledge
 #: model:res.groups,name:document_knowledge.group_document_user
 msgid "Document Knowledge user"
-msgstr ""
+msgstr "Pengguna yang memahami dokumen"
 
 #. module: document_knowledge
 #: model:ir.actions.act_window,name:document_knowledge.knowledge_action_documents
@@ -52,28 +52,28 @@ msgstr ""
 #: model:ir.ui.menu,name:document_knowledge.menu_document_section
 #: model_terms:ir.ui.view,arch_db:document_knowledge.ir_attachment_view_user_documents
 msgid "Documents"
-msgstr ""
+msgstr "dokumen"
 
 #. module: document_knowledge
 #: model:ir.module.category,name:document_knowledge.module_category_knowledge
 msgid "Documents Knowledge"
-msgstr ""
+msgstr "Pengetahuan tentang Dokumen"
 
 #. module: document_knowledge
 #: model_terms:ir.ui.view,arch_db:document_knowledge.ir_attachment_view_user_documents
 msgid "Group by"
-msgstr ""
+msgstr "Kelompokkan berdasarkan"
 
 #. module: document_knowledge
 #: model:ir.ui.menu,name:document_knowledge.menu_document_root
 #: model_terms:ir.ui.view,arch_db:document_knowledge.view_knowledge_configuration
 msgid "Knowledge"
-msgstr ""
+msgstr "Pengetahuan"
 
 #. module: document_knowledge
 #: model_terms:ir.ui.view,arch_db:document_knowledge.view_knowledge_configuration
 msgid "Knowledge and Documents Management"
-msgstr ""
+msgstr "Manajemen Pengetahuan dan Dokumen"
 
 #. module: document_knowledge
 #: model:ir.module.category,description:document_knowledge.module_category_knowledge
@@ -82,22 +82,25 @@ msgid ""
 "            applications\n"
 "        "
 msgstr ""
+"Mengelola dokumen dan hal-hal yang berkaitan dengan pengetahuan\n"
+"aplikasi\n"
+"        "
 
 #. module: document_knowledge
 #: model_terms:ir.ui.view,arch_db:document_knowledge.ir_attachment_view_user_documents
 msgid "Model"
-msgstr ""
+msgstr "model"
 
 #. module: document_knowledge
 #: model:ir.model.fields,field_description:document_knowledge.field_ir_attachment__res_model
 msgid "Resource Model"
-msgstr ""
+msgstr "sumber model"
 
 #. module: document_knowledge
 #: model:ir.actions.act_window,name:document_knowledge.action_knowledge_configuration
 #: model:ir.ui.menu,name:document_knowledge.menu_knowledge_configuration
 msgid "Settings"
-msgstr ""
+msgstr "pengaturan"
 
 #. module: document_knowledge
 #: model_terms:ir.ui.view,arch_db:document_knowledge.view_knowledge_configuration
@@ -106,6 +109,8 @@ msgid ""
 "manage                             attachments centrally, from the Document "
 "Knowledge/Documents menu."
 msgstr ""
+"Jika Anda mengisi kolom ini, semua pengguna akan dapat mengelola  lampiran "
+"secara terpusat, melalui menu Document Knowledge/Documents."
 
 #~ msgid "Apply"
 #~ msgstr "Terapkan"
