@@ -1,6 +1,7 @@
 # Copyright 2024 Tecnativa - Víctor Martínez
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
+from odoo.fields import Command
 
 from odoo.addons.document_page_access_group.tests.common import (
     TestDocumentPageAccessGroupBase,
@@ -8,6 +9,8 @@ from odoo.addons.document_page_access_group.tests.common import (
 
 
 class TestDocumentPageAccessGroupUserRole(TestDocumentPageAccessGroupBase):
+    _test_user_groups = ("document_page.group_document_manager",)
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -15,15 +18,15 @@ class TestDocumentPageAccessGroupUserRole(TestDocumentPageAccessGroupBase):
         cls.user_role = cls.env["res.users.role"].create(
             {
                 "name": "Test role",
-                "implied_ids": [(6, 0, [cls.group.id, group_doc_user.id])],
-                "line_ids": [(0, 0, {"user_id": cls.manager_user.id})],
+                "implied_ids": [Command.set([cls.group.id, group_doc_user.id])],
+                "line_ids": [Command.create({"user_id": cls.manager_user.id})],
             }
         )
         cls.role_page = cls.env["document.page"].create(
             {
                 "name": "Role Page (test role)",
                 "type": "content",
-                "role_ids": [(6, 0, [cls.user_role.id])],
+                "role_ids": [Command.set([cls.user_role.id])],
             }
         )
 

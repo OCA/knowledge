@@ -31,6 +31,3 @@ msgstr "Ruoli"
 #: model:ir.model.fields,field_description:document_page_access_group_user_role.field_document_page__user_ids
 msgid "Users"
 msgstr "Utenti"
-
-#~ msgid "Groups"
-#~ msgstr "Gruppi"
