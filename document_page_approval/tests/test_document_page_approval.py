@@ -1,3 +1,6 @@
+# Copyright 2026 NuoBiT Solutions SL - Deniz Gallo <dgallo@nuobit.com>
+# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+
 from odoo.tests import common
 
 
@@ -89,6 +92,84 @@ class TestDocumentPageApproval(common.TransactionCase):
         self.assertFalse(page.is_approval_required)
         page.write({"content": "New content"})
         self.assertEqual(page.content, "<p>New content</p>")
+
+    def test_change_request_email_from_company(self):
+        """Check the change request is sent from the page's company, not the user's."""
+        # the approval category of the setUp belongs to the main company
+        company_a = self.env.ref("base.main_company")
+        company_a.email = "company_a@example.com"
+        company_b = self.env["res.company"].create(
+            {"name": "Company B", "email": "company_b@example.com"}
+        )
+        editor = self.env.ref("document_page.group_document_editor")
+        user = self.env["res.users"].create(
+            {
+                "name": "Page editor of company B",
+                "login": "page_editor_company_b",
+                "company_id": company_b.id,
+                "company_ids": [(6, 0, [company_a.id, company_b.id])],
+                "groups_id": [(6, 0, [self.env.ref("base.group_user").id, editor.id])],
+            }
+        )
+        page = self.page_obj.create(
+            {
+                "name": "Page of company A",
+                "parent_id": self.category2.id,
+                "company_id": company_a.id,
+            }
+        )
+        # drop the cache so that the user's record rules apply
+        self.env["res.company"].invalidate_cache()
+        page.with_user(user).with_context(allowed_company_ids=company_a.ids).write(
+            {"content": "New content"}
+        )
+        chreq = self.history_obj.search([("page_id", "=", page.id)])
+        message = self.env["mail.message"].search(
+            [
+                ("model", "=", "document.page.history"),
+                ("res_id", "=", chreq.id),
+                ("subject", "like", "needs your approval"),
+            ]
+        )
+        self.assertEqual(message.email_from, "company_a@example.com")
+
+    def test_change_request_email_from_fallback(self):
+        """Check the change request of a page without company is sent from noreply."""
+        company_a = self.env.ref("base.main_company")
+        company_a.email = "company_a@example.com"
+        company_b = self.env["res.company"].create(
+            {"name": "Company B", "email": "company_b@example.com"}
+        )
+        editor = self.env.ref("document_page.group_document_editor")
+        user = self.env["res.users"].create(
+            {
+                "name": "Page editor of company B",
+                "login": "page_editor_company_b",
+                "company_id": company_b.id,
+                "company_ids": [(6, 0, [company_a.id, company_b.id])],
+                "groups_id": [(6, 0, [self.env.ref("base.group_user").id, editor.id])],
+            }
+        )
+        page = self.page_obj.create(
+            {
+                "name": "Page without company",
+                "parent_id": self.category2.id,
+                "company_id": False,
+            }
+        )
+        self.env["res.company"].invalidate_cache()
+        page.with_user(user).with_context(allowed_company_ids=company_a.ids).write(
+            {"content": "New content"}
+        )
+        chreq = self.history_obj.search([("page_id", "=", page.id)])
+        message = self.env["mail.message"].search(
+            [
+                ("model", "=", "document.page.history"),
+                ("res_id", "=", chreq.id),
+                ("subject", "like", "needs your approval"),
+            ]
+        )
+        self.assertEqual(message.email_from, "noreply@localhost.com")
 
     def test_change_request_from_scratch(self):
         page = self.page2
