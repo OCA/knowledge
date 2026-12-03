@@ -27,6 +27,7 @@ addon | version | maintainers | summary
 [document_page_access_group](document_page_access_group/) | 20.0.1.0.0 |  | Choose groups to access document pages
 [document_page_partner](document_page_partner/) | 20.0.1.0.0 |  | Allows to link doucment pages to a partner
 [document_page_reference](document_page_reference/) | 20.0.1.0.0 | <a href='https://github.com/etobella'><img src='https://github.com/etobella.png' width='32' height='32' style='border-radius:50%;' alt='etobella'/></a> | Include references on document pages
+[document_url](document_url/) | 20.0.1.0.0 |  | URL attachment
 
 [//]: # (end addons)
 
