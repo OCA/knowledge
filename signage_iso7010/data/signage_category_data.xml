@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- Safety colours of ISO 3864-4: one category per ISO 7010 symbol group -->
+<odoo noupdate="1">
+    <record id="signage_category_prohibition" model="signage.category">
+        <field name="name">Prohibition (ISO 7010)</field>
+        <field name="sequence">100</field>
+        <field name="font_color_hex">#FFFFFF</field>
+        <field name="background_color_hex">#9B2423</field>
+    </record>
+    <record id="signage_category_mandatory" model="signage.category">
+        <field name="name">Mandatory Action (ISO 7010)</field>
+        <field name="sequence">101</field>
+        <field name="font_color_hex">#FFFFFF</field>
+        <field name="background_color_hex">#005387</field>
+    </record>
+    <record id="signage_category_warning" model="signage.category">
+        <field name="name">Warning (ISO 7010)</field>
+        <field name="sequence">102</field>
+        <field name="font_color_hex">#000000</field>
+        <field name="background_color_hex">#F9A800</field>
+    </record>
+    <record id="signage_category_emergency" model="signage.category">
+        <field name="name">Safe Condition (ISO 7010)</field>
+        <field name="sequence">103</field>
+        <field name="font_color_hex">#FFFFFF</field>
+        <field name="background_color_hex">#237F52</field>
+    </record>
+    <record id="signage_category_fire" model="signage.category">
+        <field name="name">Fire Equipment (ISO 7010)</field>
+        <field name="sequence">104</field>
+        <field name="font_color_hex">#FFFFFF</field>
+        <field name="background_color_hex">#9B2423</field>
+    </record>
+    <record id="signage_category_supplementary" model="signage.category">
+        <field name="name">Supplementary (ISO 7010)</field>
+        <field name="sequence">105</field>
+        <field name="font_color_hex">#000000</field>
+        <field name="background_color_hex">#FFFFFF</field>
+    </record>
+</odoo>

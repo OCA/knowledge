@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="signage_form" model="ir.ui.view">
+        <field name="name">signage.form.iso7010</field>
+        <field name="model">signage</field>
+        <field name="inherit_id" ref="signage.signage_form" />
+        <field name="arch" type="xml">
+            <field name="category_id" position="after">
+                <field name="iso7010_symbol_id" />
+            </field>
+        </field>
+    </record>
+
+    <record id="signage_tree" model="ir.ui.view">
+        <field name="name">signage.list.iso7010</field>
+        <field name="model">signage</field>
+        <field name="inherit_id" ref="signage.signage_tree" />
+        <field name="arch" type="xml">
+            <field name="category_id" position="after">
+                <field name="iso7010_symbol_id" optional="hide" />
+            </field>
+        </field>
+    </record>
+</odoo>
