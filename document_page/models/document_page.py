@@ -1,4 +1,5 @@
 # Copyright (C) 2004-2010 Tiny SPRL (<http://tiny.be>).
+# Copyright 2026 NuoBiT Solutions SL - Deniz Gallo <dgallo@nuobit.com>
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from odoo import _, api, fields, models
@@ -146,7 +147,12 @@ class DocumentPage(models.Model):
 
     def _inverse_content(self):
         for rec in self:
-            if rec.type == "content" and rec.content != rec.history_head.content:
+            if (
+                rec.type == "content"
+                and rec.content != rec.history_head.content
+                # with no version yet, the html widget's default is not a change
+                and (rec.history_head or rec.content != self._HTML_WIDGET_DEFAULT_VALUE)
+            ):
                 rec._create_history(
                     {
                         "page_id": rec.id,
