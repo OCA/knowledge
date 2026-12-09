@@ -1,4 +1,6 @@
 <?xml version="1.0" ?>
+<!-- Copyright 2026 NuoBiT Solutions SL - Deniz Gallo <dgallo@nuobit.com>
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
 <odoo>
     <!-- wiki tree view -->
     <record id="view_wiki_tree_children" model="ir.ui.view">
@@ -46,6 +48,7 @@
                     />
                     <field name="active" invisible="1" />
                     <field name="type" invisible="1" />
+                    <field name="history_head" invisible="1" />
                     <field name="image" widget="image" class="oe_avatar" />
                     <div class="oe_title">
                         <h1>
@@ -58,7 +61,7 @@
                                 name="content"
                                 widget="html"
                                 placeholder="e.g. Once upon a time..."
-                                required="1"
+                                attrs="{'required': ['|', '|', '|', ('id', '=', False), ('history_head', '!=', False), ('draft_name', 'not in', [False, '']), ('draft_summary', 'not in', [False, ''])]}"
                                 options="{'safe': True}"
                             />
                         </div>
@@ -89,12 +92,12 @@
                                     <field
                                         name="draft_name"
                                         placeholder="Rev 01"
-                                        required="True"
+                                        attrs="{'required': ['|', '|', ('id', '=', False), ('history_head', '!=', False), ('content', 'not in', [False, '&lt;p&gt;&lt;br&gt;&lt;/p&gt;'])]}"
                                     />
                                     <field
                                         name="draft_summary"
                                         placeholder="eg: Changed ... for ..."
-                                        required="True"
+                                        attrs="{'required': ['|', '|', ('id', '=', False), ('history_head', '!=', False), ('content', 'not in', [False, '&lt;p&gt;&lt;br&gt;&lt;/p&gt;'])]}"
                                     />
                                 </group>
                             </group>
