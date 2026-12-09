@@ -1,0 +1,2 @@
+- Changes made to a symbol afterwards (name, image) are not copied to its sign.
+- Once `signage` has a `code` field, fill it with the ISO 7010 code.

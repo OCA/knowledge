@@ -1,0 +1,41 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* signage_iso7010
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 17:50+0000\n"
+"PO-Revision-Date: 2026-12-08 17:50+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: signage_iso7010
+#: model:ir.model.constraint,message:signage_iso7010.constraint_signage_iso7010_symbol_uniq
+msgid "An ISO 7010 symbol can only be used by one sign."
+msgstr ""
+
+#. module: signage_iso7010
+#: model:ir.model,name:signage_iso7010.model_iso7010_symbol
+msgid "ISO 7010 Safety Symbol"
+msgstr ""
+
+#. module: signage_iso7010
+#: model:ir.model.fields,field_description:signage_iso7010.field_signage__iso7010_symbol_id
+msgid "ISO 7010 Symbol"
+msgstr ""
+
+#. module: signage_iso7010
+#: model:ir.model.fields,field_description:signage_iso7010.field_iso7010_symbol__signage_ids
+msgid "Signs"
+msgstr ""
+
+#. module: signage_iso7010
+#: model:ir.model,name:signage_iso7010.model_signage
+msgid "Warning, obligation and information signs"
+msgstr ""
