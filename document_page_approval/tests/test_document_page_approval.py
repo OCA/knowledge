@@ -1,3 +1,6 @@
+# Copyright 2026 NuoBiT Solutions SL - Deniz Gallo <dgallo@nuobit.com>
+# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+
 from odoo import Command
 from odoo.exceptions import UserError
 from odoo.tests import new_test_user
@@ -110,6 +113,78 @@ class TestDocumentPageApproval(BaseCommon):
         self.assertFalse(page.is_approval_required)
         page.write({"content": "<p>New content</p>"})
         self.assertEqual(page.content, "<p>New content</p>")
+
+    def test_change_request_email_from_company(self):
+        """Check the change request is sent from the page's company, not the user's."""
+        # the approval category of the setUp belongs to the main company
+        company_a = self.env.ref("base.main_company")
+        company_a.email = "company_a@example.com"
+        company_b = self.env["res.company"].create(
+            {"name": "Company B", "email": "company_b@example.com"}
+        )
+        user = new_test_user(
+            self.env,
+            login="page_editor_company_b",
+            groups="base.group_user,document_page.group_document_editor",
+            company_id=company_b.id,
+            company_ids=[Command.set([company_a.id, company_b.id])],
+        )
+        page = self.page_obj.create(
+            {
+                "name": "Page of company A",
+                "parent_id": self.category2.id,
+                "company_id": company_a.id,
+            }
+        )
+        # drop the cache so that the user's record rules apply
+        self.env.invalidate_all()
+        page.with_user(user).with_context(allowed_company_ids=company_a.ids).write(
+            {"content": "<p>New content</p>"}
+        )
+        chreq = self.history_obj.search([("page_id", "=", page.id)])
+        message = self.env["mail.message"].search(
+            [
+                ("model", "=", "document.page.history"),
+                ("res_id", "=", chreq.id),
+                ("subject", "like", "needs your approval"),
+            ]
+        )
+        self.assertEqual(message.email_from, "company_a@example.com")
+
+    def test_change_request_email_from_fallback(self):
+        """Check the change request of a page without company is sent from noreply."""
+        company_a = self.env.ref("base.main_company")
+        company_a.email = "company_a@example.com"
+        company_b = self.env["res.company"].create(
+            {"name": "Company B", "email": "company_b@example.com"}
+        )
+        user = new_test_user(
+            self.env,
+            login="page_editor_company_b",
+            groups="base.group_user,document_page.group_document_editor",
+            company_id=company_b.id,
+            company_ids=[Command.set([company_a.id, company_b.id])],
+        )
+        page = self.page_obj.create(
+            {
+                "name": "Page without company",
+                "parent_id": self.category2.id,
+                "company_id": False,
+            }
+        )
+        self.env.invalidate_all()
+        page.with_user(user).with_context(allowed_company_ids=company_a.ids).write(
+            {"content": "<p>New content</p>"}
+        )
+        chreq = self.history_obj.search([("page_id", "=", page.id)])
+        message = self.env["mail.message"].search(
+            [
+                ("model", "=", "document.page.history"),
+                ("res_id", "=", chreq.id),
+                ("subject", "like", "needs your approval"),
+            ]
+        )
+        self.assertEqual(message.email_from, "noreply@localhost.com")
 
     @mute_logger("odoo.models.unlink")
     def test_change_request_from_scratch(self):
