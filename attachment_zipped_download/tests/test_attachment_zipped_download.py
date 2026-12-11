@@ -1,6 +1,6 @@
 # Copyright 2022-2024 Tecnativa - Víctor Martínez
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
-import base64
+import zipfile
 
 from odoo.exceptions import AccessError
 from odoo.tests import HttpCase, new_test_user
@@ -9,6 +9,8 @@ from odoo.addons.base.tests.common import BaseCommon
 
 
 class TestAttachmentZippedDownloadBase(BaseCommon):
+    _test_user_groups = None
+
     @classmethod
     def _create_attachment(cls, user, name, model=False, res_id=False):
         return (
@@ -17,7 +19,7 @@ class TestAttachmentZippedDownloadBase(BaseCommon):
             .create(
                 {
                     "name": name,
-                    "datas": base64.b64encode(b"\xff data"),
+                    "raw": b"\xff data",
                     "res_model": model,
                     "res_id": res_id,
                 }
@@ -63,7 +65,11 @@ class TestAttachmentZipped(TestAttachmentZippedDownloadBase):
 
     def test_create_temp_zip(self):
         res = self.attachments._create_temp_zip()
-        self.assertTrue(res)
+        with zipfile.ZipFile(res) as zip_file:
+            self.assertEqual(
+                sorted(zip_file.namelist()), ["test1.txt", "test2.txt", "test3.txt"]
+            )
+            self.assertEqual(zip_file.read("test1.txt"), b"\xff data")
 
     def test_create_temp_zip_access_denined(self):
         attachments = self.attachments | self._create_attachment(
