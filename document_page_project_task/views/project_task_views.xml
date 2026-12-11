@@ -11,6 +11,7 @@
                     type="action"
                     name="%(action_document_page_tasks)d"
                     icon="fa-book"
+                    groups="document_knowledge.group_document_user"
                 >
                     <field
                         string="Wiki Pages"
