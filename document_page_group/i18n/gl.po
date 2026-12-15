@@ -6,30 +6,37 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 19:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: document_page_group
 #: model:ir.model,name:document_page_group.model_document_page
+#, fuzzy
 msgid "Document Page"
-msgstr ""
+msgstr "Páxina de documento"
 
 #. module: document_page_group
 #: model:ir.model.fields,field_description:document_page_group.field_document_page__group_ids
+#, fuzzy
 msgid "Group"
-msgstr ""
+msgstr "Grupo"
 
 #. module: document_page_group
 #: model:ir.model.fields,help:document_page_group.field_document_page__direct_group_ids
+#, fuzzy
 msgid "Set the groups that can view this category and its childs"
 msgstr ""
+"Definir os grupos que poden ver esta categoría e as súas categorías fillas"
 
 #. module: document_page_group
 #: model:ir.model.fields,field_description:document_page_group.field_document_page__direct_group_ids
+#, fuzzy
 msgid "Visible to"
-msgstr ""
+msgstr "Visible para"
