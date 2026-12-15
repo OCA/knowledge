@@ -14,16 +14,19 @@ _logger = logging.getLogger(__name__)
 try:
     import re
 
-    from jinja2 import Undefined
     from jinja2.lexer import name_re as old_name_re
+    from jinja2.runtime import missing
     from jinja2.sandbox import SandboxedEnvironment
 
     name_re = re.compile("^%s$" % old_name_re.pattern)
 
     class Context(SandboxedEnvironment.context_class):
-        def resolve(self, key):
-            res = super().resolve(key)
-            if not isinstance(res, Undefined):
+        # Compiled templates look names up with resolve_or_missing: jinja2 3 does
+        # not call an overridden resolve() any more (jinja2 2 only did it in a
+        # legacy mode)
+        def resolve_or_missing(self, key):
+            res = super().resolve_or_missing(key)
+            if res is not missing:
                 return res
             return self.parent["ref"](key)
 
