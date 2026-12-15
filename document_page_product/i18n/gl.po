@@ -6,64 +6,76 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 19:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: document_page_product
 #: model_terms:ir.actions.act_window,help:document_page_product.action_document_page_products
+#, fuzzy
 msgid "Click to create a new web page."
-msgstr ""
+msgstr "Prema para crear unha páxina web nova."
 
 #. module: document_page_product
 #: model:ir.model,name:document_page_product.model_document_page
+#, fuzzy
 msgid "Document Page"
-msgstr ""
+msgstr "Páxina de documento"
 
 #. module: document_page_product
 #: model:ir.model.fields,field_description:document_page_product.field_product_product__document_page_count
 #: model:ir.model.fields,field_description:document_page_product.field_product_template__document_page_count
+#, fuzzy
 msgid "Document Page Count"
-msgstr ""
+msgstr "Número de páxinas de documento"
 
 #. module: document_page_product
 #: model:ir.model.fields,field_description:document_page_product.field_product_product__document_page_ids
 #: model:ir.model.fields,field_description:document_page_product.field_product_template__document_page_ids
+#, fuzzy
 msgid "Document Pages"
-msgstr ""
+msgstr "Páxinas de coñecemento"
 
 #. module: document_page_product
 #: model:ir.actions.act_window,name:document_page_product.action_document_page_products
 #: model_terms:ir.ui.view,arch_db:document_page_product.product_normal_form_view
 #: model_terms:ir.ui.view,arch_db:document_page_product.product_template_only_form_view
+#, fuzzy
 msgid "Knowledge"
-msgstr ""
+msgstr "Coñecemento"
 
 #. module: document_page_product
 #: model:ir.model,name:document_page_product.model_product_template
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: document_page_product
 #: model:ir.model.fields,field_description:document_page_product.field_document_page__product_template_count
+#, fuzzy
 msgid "Product Template Count"
-msgstr ""
+msgstr "Número de modelos de produto"
 
 #. module: document_page_product
 #: model:ir.model.fields,field_description:document_page_product.field_document_page__product_tmpl_ids
+#, fuzzy
 msgid "Product Templates"
-msgstr ""
+msgstr "Modelo de produto"
 
 #. module: document_page_product
 #: model:ir.model,name:document_page_product.model_product_product
+#, fuzzy
 msgid "Product Variant"
-msgstr ""
+msgstr "Variante de produto"
 
 #. module: document_page_product
 #: model_terms:ir.ui.view,arch_db:document_page_product.view_wiki_form
+#, fuzzy
 msgid "Products"
-msgstr ""
+msgstr "Produtos"
