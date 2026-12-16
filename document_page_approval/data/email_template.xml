@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 NuoBiT Solutions SL - Deniz Gallo <dgallo@nuobit.com>
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
 <odoo>
     <!-- If user wants to make upgrade-proof customizations to email templates, he should edit ir.model.data and check noupdate himself -->
     <record id="email_template_new_draft_need_approval" model="mail.template">
         <field name="name">Automated new draft need approval Notification Mail</field>
         <field
             name="email_from"
-        >{{object.create_uid.company_id.email or 'noreply@localhost.com'}}</field>
+        >{{object.company_id.email or 'noreply@localhost.com'}}</field>
         <field
             name="subject"
         >New version of {{object.display_name}} needs your approval</field>
