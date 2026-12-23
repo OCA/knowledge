@@ -7,14 +7,9 @@
         <field name="model">document.page</field>
         <field name="inherit_id" ref="document_page.view_wiki_form" />
         <field name="arch" type="xml">
-            <xpath expr="//h1" position="before">
-                <h2>
-                    <field
-                        name="reference"
-                        placeholder="internal_reference (autofilled if not value is provided)"
-                    />
-                </h2>
-            </xpath>
+            <field name="company_id" position="after">
+                <field name="reference" />
+            </field>
             <field name="content" position="attributes">
                 <attribute name="class">oe_edit_only</attribute>
             </field>

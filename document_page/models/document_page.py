@@ -66,7 +66,7 @@ class DocumentPage(models.Model):
     )
     menu_id = fields.Many2one("ir.ui.menu", "Menu", readonly=True)
     content_date = fields.Datetime(
-        "Last Contribution Date",
+        "Last Contribution",
         related="history_head.create_date",
         store=True,
         index=True,
