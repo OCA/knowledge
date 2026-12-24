@@ -261,7 +261,7 @@
     <menuitem
         id="menu_browse_content"
         parent="document_knowledge.menu_document_root"
-        name="Browse Wiki Content"
+        name="Browse"
         action="action_browse_top_content"
         sequence="5"
     />
