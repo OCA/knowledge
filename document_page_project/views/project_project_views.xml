@@ -19,7 +19,7 @@
                                 class="o_value"
                             />
                         </b>
-                        <span class="o_label">Wiki Pages</span>
+                        <span class="o_label ms-1">Knowledge</span>
                     </div>
                 </a>
             </xpath>
@@ -39,7 +39,7 @@
                     groups="document_knowledge.group_document_user"
                 >
                     <field
-                        string="Wiki Pages"
+                        string="Knowledge"
                         name="document_page_count"
                         widget="statinfo"
                     />
