@@ -13,6 +13,7 @@
     ],
     "data": [
         "views/document_page.xml",
+        "views/res_partner_views.xml",
     ],
     "installable": True,
 }
