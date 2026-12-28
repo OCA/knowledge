@@ -9,7 +9,12 @@
             <form string="Category">
                 <sheet>
                     <field name="type" invisible="1" />
-                    <field name="image" widget="image" class="oe_avatar" />
+                    <field
+                        name="image"
+                        widget="image"
+                        class="oe_avatar"
+                        options="{'img_class': 'object-fit-cover'}"
+                    />
                     <div class="oe_title">
                         <h1>
                             <field name="name" placeholder="Name" />
@@ -111,15 +116,19 @@
                 <field name="color" />
                 <templates>
                     <t t-name="card" class="flex-row">
-                        <aside style="margin-right: 8px;">
+                        <aside
+                            t-attf-class="#{record.image.raw_value ? 'o_kanban_aside_full me-2' : 'me-2'}"
+                        >
                             <t
                                 t-if="record.type.raw_value === 'category' || record.type.raw_value === 'content'"
                             >
                                 <field
                                     name="image"
+                                    class="o_kanban_image_fill w-100"
                                     widget="image"
                                     t-att-alt="record.display_name.raw_value"
                                     t-if="record.image.raw_value"
+                                    options="{'img_class': 'object-fit-cover w-100 h-100'}"
                                 />
                                 <i
                                     t-if="!record.image.raw_value"
@@ -138,7 +147,7 @@
                                     <field
                                         name="parent_id"
                                         widget="image"
-                                        options="{'preview_image': 'image'}"
+                                        options="{'preview_image': 'image', 'img_class': 'object-fit-cover w-100 h-100'}"
                                         t-att-alt="record.parent_id.display_name"
                                         style="margin-right:5px; width:24px; height:24px;"
                                     />
@@ -154,7 +163,7 @@
                                 <field
                                     name="content_uid"
                                     widget="image"
-                                    options="{'preview_image': 'image_small'}"
+                                    options="{'preview_image': 'image_small', 'img_class': 'object-fit-cover w-100 h-100'}"
                                     t-att-alt="record.content_uid.value"
                                     style="margin-right:5px; width:24px; height:24px;"
                                 />
